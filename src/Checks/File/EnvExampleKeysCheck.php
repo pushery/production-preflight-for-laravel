@@ -19,8 +19,8 @@ use Pushery\ProductionPreflight\Scope;
  * ships, its key is missing, and it does nothing without a word, because `env()` answers null and
  * null is usually a valid value. That fails.
  *
- * A key the `.env` sets and the example lacks is drift, mostly an example nobody kept up. It warns,
- * more quietly, and it still belongs in the report: the next installation is set up from the example,
+ * A key the `.env` sets and the example lacks is drift, mostly an example nobody kept up. It warns
+ * rather than fails, and it still belongs in the report: the next installation is set up from the example,
  * misses the key, and then the first direction fails against it. A check that knew only one direction
  * would produce the cause of the other one's finding.
  *

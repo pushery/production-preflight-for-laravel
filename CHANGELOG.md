@@ -4,6 +4,13 @@ All notable changes to `pushery/production-preflight-for-laravel` are documented
 
 A release carries only the sections that have an entry, in this order: `### ⚠️ Breaking`, `### ✨ Added`, `### 🔧 Changed`, `### ⚡ Performance`, `### 🐛 Fixed`, `### 🔒 Security`, `### 🧹 Deprecated`, `### 🗑️ Removed` and `### 📚 Documentation`.
 
+## [0.8.2] - 2026-12-15
+
+### 📚 Documentation
+
+- **The comment on the HTTP probe switch and the guide name `(true)`, `(false)` and the four empty forms.** Laravel's `env()` reads `(true)` and `(false)` as `true` and `false`, and `empty`, `(empty)`, `null` and `(null)` as an empty line, which keeps the probe off.
+- **The testing page names the types the `.env` reader returns.** `valuesDiffer()`, `lines()` and `effective()` belong to the `DuplicateEnvKey` that `duplicates()` returns, and `effective()` returns an `Assignment`; the page said them of `EnvFile`. The operation page names all three scopes, the configuration reference says that the grace of `queue-restart` may be 0 like that of `config-cache-fresh`, and the row of `storage-link` says that a link pointing elsewhere always fails and a real directory where the link belongs warns.
+
 ## [0.8.1] - 2026-11-27
 
 ### ⚡ Performance
@@ -144,7 +151,8 @@ A release carries only the sections that have an entry, in this order: `### ⚠�
 
 Initial release. The package stops a Laravel deploy on a production misconfiguration and keeps checking once the application runs. `php artisan preflight --deploy` runs the checks a deploy can answer, `php artisan env:lint` lints a `.env` file as text, and twenty-seven checks run as laravel-health checks over the `.env` file, the configuration and the installation. No finding carries a value of the application.
 
-[Unreleased]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.7.1...v0.7.2
