@@ -6,7 +6,7 @@ description: >
   env:lint, stages and acknowledgements.
 license: MIT
 metadata:
-  author: pushery
+  author: "PUSHERY"
 ---
 
 # Production Preflight for Laravel

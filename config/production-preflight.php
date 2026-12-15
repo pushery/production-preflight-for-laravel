@@ -93,10 +93,11 @@ return [
     | switched on: a health check that requests its own site on every run is a decision to make. Off,
     | the check says it did not look.
     |
-    | The switch is read typed: `true`, `1`, `yes` and `on` switch it on, `false`, `0`, `no` and
-    | `off` switch it off, and a missing or empty line keeps it off. Any other spelling stops the
-    | boot with an error that names the variable. The timeout in seconds is held to at least 1, and
-    | a value that is no such number keeps the 5 shipped here.
+    | The switch is read typed: `true`, `(true)`, `1`, `yes` and `on` switch it on, `false`,
+    | `(false)`, `0`, `no` and `off` switch it off, and a missing or empty line keeps it off, as do
+    | `empty`, `(empty)`, `null` and `(null)`. Any other spelling stops the boot with an error that
+    | names the variable. The timeout in seconds is held to at least 1, and a value that is no such
+    | number keeps the 5 shipped here.
     */
     'http_probe' => [
         'enabled' => EnvSwitch::read(env('PRODUCTION_PREFLIGHT_HTTP_PROBE'), false, 'PRODUCTION_PREFLIGHT_HTTP_PROBE'),
