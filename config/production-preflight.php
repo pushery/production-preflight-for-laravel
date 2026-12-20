@@ -62,6 +62,25 @@ return [
     'health_endpoint' => null,
 
     /*
+    | The status endpoint, Http\HealthStateController, which the application registers as a route of
+    | its own. `token_hash` is the SHA-256 digest, in hex, of the secret a caller presents as a bearer
+    | token, in the `X-Health-Token` header or as `?token=`. Empty keeps the endpoint open, and a
+    | failure then says how many checks are not ok without naming them. `max_age_seconds` is the age
+    | from which the stored results count as stale, and `lock_wait_seconds` how long a request waits
+    | for another one that runs the checks. Each number is held to at least 1, and a value that is no
+    | such number keeps the one shipped here.
+    */
+    'status' => [
+        'token_hash' => env('PRODUCTION_PREFLIGHT_STATUS_TOKEN_HASH'),
+        'max_age_seconds' => is_numeric($statusMaxAge = env('PRODUCTION_PREFLIGHT_STATUS_MAX_AGE')) && (int) $statusMaxAge >= 1
+            ? (int) $statusMaxAge
+            : 300,
+        'lock_wait_seconds' => is_numeric($statusLockWait = env('PRODUCTION_PREFLIGHT_STATUS_LOCK_WAIT')) && (int) $statusLockWait >= 1
+            ? (int) $statusLockWait
+            : 10,
+    ],
+
+    /*
     | Checks this application acknowledges, by key, each with its reason. An acknowledged check
     | passes and names the reason in every report, so the decision stays visible:
     |

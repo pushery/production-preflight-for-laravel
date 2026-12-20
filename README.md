@@ -69,6 +69,8 @@ Health::checks(Preflight::healthChecks());
 
 `healthChecks()` leaves out a check that cannot look in the process laravel-health runs it in: `opcache` on the command line, `php-version-parity` in a web request, and on the command line until the web server's binary is named, `env-over-http` until the probe is switched on, and `queue-restart` until `preflight --deploy` recorded a deploy. laravel-health counts a skipped check as a failure unless `health.treat_skipped_as_failure` says otherwise, so each of them would report a correctly configured server as failing.
 
+An uptime monitor that polls an address reads the same results through `Pushery\ProductionPreflight\Http\HealthStateController`, which the application registers as a route: it answers `200` with `running` while every check is ok and the last run is fresh, and `503` with what is wrong otherwise. [In operation](https://docs.pushery.com/production-preflight-for-laravel/operation/#status-endpoint) shows the route and the token that keeps the names of failing checks to the monitor.
+
 Lint a `.env` file on its own, in a pipeline or on a schedule:
 
 ```bash

@@ -61,6 +61,8 @@ Health::checks(Preflight::healthChecks());
 
 laravel-health runs them with its scheduled `health:check`. `healthChecks()` leaves out a check that cannot look in the process laravel-health runs it in: `opcache` on the command line, `php-version-parity` in a web request, and on the command line until the web server's binary is named, `env-over-http` until the probe is switched on, and `queue-restart` until `preflight --deploy` recorded a deploy. laravel-health counts a skipped check as a failure unless `health.treat_skipped_as_failure` says otherwise, so each of them would report a correctly configured server as failing. Give it a channel besides mail, the Oh Dear endpoint or a Slack webhook in `config/health.php`: one of the findings is a mailer that delivers nothing, and that message would not arrive by mail.
 
+For an uptime monitor that polls an address, register `Pushery\ProductionPreflight\Http\HealthStateController` as a GET route outside the `web` group, and set `PRODUCTION_PREFLIGHT_STATUS_TOKEN_HASH` to the SHA-256 digest of the monitor's secret, so a failure names its checks to the monitor alone. It answers `200` with `running` while every check of a fresh run is ok, and `503` otherwise.
+
 Schedule `health:check` together with the pruning of the results laravel-health keeps. Its database store, the default, keeps a row for each check on every run, and only a `model:prune` that names the model deletes them, after `keep_history_for_days` in `config/health.php`: without `--model`, `model:prune` looks for models in `app/Models` alone.
 
 ```php
