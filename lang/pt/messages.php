@@ -122,6 +122,10 @@ return [
         'warn' => 'O mailer predefinido envia para esta mesma máquina. Um relay aí tem de reencaminhar o email.',
         'unconfigured' => 'o mailer não está configurado, por isso enviar gera um erro',
         'url' => 'o URL do mailer não indica nenhum transporte que o Laravel consiga ler, por isso enviar gera um erro',
+        'transport' => 'o mailer não indica nenhum transporte, por isso enviar gera um erro',
+        'unknown' => 'o Laravel não conhece nenhum transporte com o nome que o mailer ou o esquema do seu URL indica, por isso enviar gera um erro',
+        'empty' => 'o mailer não lista nenhum mailer a quem passar as mensagens, por isso enviar gera um erro',
+        'loop' => 'o mailer passa as mensagens a si próprio, diretamente ou através de outro mailer, por isso o Laravel não o consegue construir e o envio falha',
         'log' => 'o transporte log escreve cada mensagem no log e não envia nenhuma',
         'array' => 'o transporte array guarda cada mensagem em memória e não envia nenhuma',
         'catcher' => 'o host SMTP é um capturador de email, onde as mensagens param e nenhuma caixa as recebe',
@@ -268,10 +272,10 @@ return [
 
     'env-exposure' => [
         'label' => 'Segredos no sistema de ficheiros',
-        'pass' => 'O .env não está aberto a todos os utilizadores do servidor, e a raiz web não contém nem .env nem .git.',
+        'pass' => 'Nem o .env, nem a configuração em cache, nem o auth.json estão abertos a todos os utilizadores do servidor, e a raiz web não contém nem .env nem .git.',
         'fail' => 'Ficheiros que entregam segredos: :count.',
-        'world_readable' => 'qualquer utilizador do servidor pode lê-lo',
-        'world_writable' => 'qualquer utilizador do servidor pode escrevê-lo',
+        'world_readable' => 'qualquer utilizador do servidor pode lê-lo. Execute chmod o-rwx nele. Se o PHP-FPM o lê e não é o proprietário nem pertence ao grupo dele, altere primeiro o grupo e execute chmod apenas se essa alteração tiver sido bem-sucedida.',
+        'world_writable' => 'qualquer utilizador do servidor pode escrevê-lo. Execute chmod o-rwx nele. Se o PHP-FPM o lê e não é o proprietário nem pertence ao grupo dele, altere primeiro o grupo e execute chmod apenas se essa alteração tiver sido bem-sucedida.',
         'web_root' => 'está na raiz web, onde o servidor web o pode servir',
     ],
 

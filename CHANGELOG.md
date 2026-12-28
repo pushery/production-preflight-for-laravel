@@ -4,6 +4,21 @@ All notable changes to `pushery/production-preflight-for-laravel` are documented
 
 A release carries only the sections that have an entry, in this order: `### ⚠️ Breaking`, `### ✨ Added`, `### 🔧 Changed`, `### ⚡ Performance`, `### 🐛 Fixed`, `### 🔒 Security`, `### 🧹 Deprecated`, `### 🗑️ Removed` and `### 📚 Documentation`.
 
+## [0.10.0] - 2026-12-28
+
+### 🔧 Changed
+
+- **`env-exposure` reads the cached configuration and `auth.json` beside the `.env`.** `config:cache` writes every value of the `.env` into one file, and under the usual umask Laravel makes that file readable for every user of the server. The check looked at the `.env` alone, so it passed a server whose `.env` was closed and whose cached configuration was open. It now fails a cached configuration and an `auth.json` that every user may read or write, and each finding names the command that closes the file and what to look at before.
+
+  **Upgrade:** where the deploy script runs `config:cache` and closes nothing behind it, `env-exposure` fails from this version on, in laravel-health and at the status address. `chmod o-rwx bootstrap/cache/config.php` behind `config:cache` settles it where PHP-FPM runs as the owner of the file or in its group, as on Forge. Where it runs as another user, a `chgrp` to a group of that user comes first, because a cached configuration PHP-FPM may not read ends every request in an error. A user of the deploy other than root has to belong to that group too. Under `set -e`, `chgrp` and `chmod` each stand on a line of their own, so that a `chgrp` that fails stops the script before the `chmod`. The findings on a file every user may read and on one every user may write say so too: `chmod` only once the group change has worked. An `auth.json` every user may read fails as well, and `chmod o-rwx auth.json` settles that. The check does not run in `preflight --deploy`, so no deploy stops on it.
+
+### 🐛 Fixed
+
+- **`mail-transport` reads a `mail.driver` as Laravel does.** A `config/mail.php` from Laravel 6 or earlier sets `mail.driver`, and Laravel takes it before `mail.default` and every entry of `mail.mailers`. The check read those two alone. It failed a deploy whose mail leaves through `mail.driver`, because Laravel's own default beside it is `log`, and it passed one whose driver is `log` while `MAIL_MAILER` already says `smtp`. It now reads the driver with the host, the port and the `url` beside it, and the finding names `mail.driver`, or `mail.mailers` for a mailer the driver lists. An empty `MAIL_MAILER=` line is reported under that name instead of under `mail.mailers.`. A `url` that is no text is read as Laravel reads it: beside `false`, `true`, `0` or an empty list the driver stays the transport, and an object with `__toString()`, such as `Uri::of('log://default')`, counts by the scheme of its text.
+- **`mail-transport` fails a mailer Laravel has no transport for.** A mailer whose entry names no `transport` passed, and so did a `failover` or `roundrobin` mailer with an empty list, although sending raises an error. So did a transport Laravel does not know, such as the `smtps` a `MAIL_URL` with `smtps://` names; one the application registered with `Mail::extend()` still passes. A `failover` whose second mailer is not configured or has no transport passed as well, and an empty `MAIL_URL=` line is enough for that: Laravel builds every mailer of the list before the first message leaves. The check now fails each of them and names the mailer at fault. Behind a first mailer that sends, `log`, `array` and a relay on the machine itself still pass.
+- **`mail-transport` reads a transport in every spelling Laravel does, and follows a list of mailers to its end.** Laravel takes `round-robin` and `round_robin` for `roundrobin`, and the check passed a mailer written like that with `log` on its list. It also followed mailers four deep and reported the fifth as not configured, although Laravel builds a longer chain as well. A mailer that passes messages on to itself, which Laravel cannot build, got the same reason. It now fails with one of its own.
+- **The French texts address the reader as `tu`.** The French catalog said `vous` throughout. Findings and command output now use the informal form, as the other languages do.
+
 ## [0.9.0] - 2026-12-20
 
 ### ✨ Added
@@ -157,7 +172,8 @@ A release carries only the sections that have an entry, in this order: `### ⚠�
 
 Initial release. The package stops a Laravel deploy on a production misconfiguration and keeps checking once the application runs. `php artisan preflight --deploy` runs the checks a deploy can answer, `php artisan env:lint` lints a `.env` file as text, and twenty-seven checks run as laravel-health checks over the `.env` file, the configuration and the installation. No finding carries a value of the application.
 
-[Unreleased]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/pushery/production-preflight-for-laravel/compare/v0.8.0...v0.8.1

@@ -122,6 +122,10 @@ return [
         'warn' => 'De standaardmailer verstuurt naar deze machine zelf. Een relay daar moet de mail doorsturen.',
         'unconfigured' => 'de mailer is niet geconfigureerd, dus versturen geeft een fout',
         'url' => 'de URL van de mailer noemt geen transport dat Laravel kan lezen, dus versturen geeft een fout',
+        'transport' => 'de mailer noemt geen transport, dus versturen geeft een fout',
+        'unknown' => 'Laravel kent geen transport met de naam die de mailer of het schema van zijn URL noemt, dus versturen geeft een fout',
+        'empty' => 'de mailer noemt geen mailer om berichten aan door te geven, dus versturen geeft een fout',
+        'loop' => 'de mailer geeft berichten aan zichzelf door, rechtstreeks of via een andere mailer, dus Laravel kan hem niet opbouwen en versturen mislukt',
         'log' => 'het transport log schrijft elk bericht in het log en verstuurt er geen',
         'array' => 'het transport array houdt elk bericht in het geheugen en verstuurt er geen',
         'catcher' => 'de SMTP-host is een mailcatcher, waar berichten stoppen en geen postvak ze ontvangt',
@@ -268,10 +272,10 @@ return [
 
     'env-exposure' => [
         'label' => 'Geheimen in het bestandssysteem',
-        'pass' => '.env staat niet open voor elke gebruiker van de server, en de webroot bevat geen .env en geen .git.',
+        'pass' => 'Noch .env, noch de gecachte configuratie, noch auth.json staat open voor elke gebruiker van de server, en de webroot bevat geen .env en geen .git.',
         'fail' => 'Bestanden die geheimen prijsgeven: :count.',
-        'world_readable' => 'elke gebruiker van de server kan het lezen',
-        'world_writable' => 'elke gebruiker van de server kan het schrijven',
+        'world_readable' => 'elke gebruiker van de server kan het lezen. Voer er chmod o-rwx op uit. Leest PHP-FPM het en is het niet de eigenaar en geen lid van de groep, wijzig dan eerst de groep en voer chmod pas uit als dat gelukt is.',
+        'world_writable' => 'elke gebruiker van de server kan het schrijven. Voer er chmod o-rwx op uit. Leest PHP-FPM het en is het niet de eigenaar en geen lid van de groep, wijzig dan eerst de groep en voer chmod pas uit als dat gelukt is.',
         'web_root' => 'het staat in de webroot, waar de webserver het kan uitleveren',
     ],
 
