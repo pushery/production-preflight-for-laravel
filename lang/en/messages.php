@@ -122,6 +122,10 @@ return [
         'warn' => 'The default mailer sends to this machine. A relay there has to pass the mail on.',
         'unconfigured' => 'the mailer is not configured, so sending raises an error',
         'url' => 'the mailer URL names no transport Laravel can read, so sending raises an error',
+        'transport' => 'the mailer names no transport, so sending raises an error',
+        'unknown' => 'Laravel knows no transport by the name the mailer or the scheme of its URL gives, so sending raises an error',
+        'empty' => 'the mailer lists no mailer to pass messages on to, so sending raises an error',
+        'loop' => 'the mailer passes messages on to itself, directly or through another mailer, so Laravel cannot build it and sending fails',
         'log' => 'the log transport writes every message into the log and sends none',
         'array' => 'the array transport keeps every message in memory and sends none',
         'catcher' => 'the SMTP host is a mail catcher, where messages stop and no inbox receives them',
@@ -268,10 +272,10 @@ return [
 
     'env-exposure' => [
         'label' => 'Secrets in the file system',
-        'pass' => '.env is not open to every user of the server, and the web root holds neither .env nor .git.',
+        'pass' => 'Neither .env nor the cached configuration nor auth.json is open to every user of the server, and the web root holds neither .env nor .git.',
         'fail' => 'Files that hand out secrets: :count.',
-        'world_readable' => 'every user of the server can read it',
-        'world_writable' => 'every user of the server can write it',
+        'world_readable' => 'every user of the server can read it. Run chmod o-rwx on it. Where PHP-FPM reads it and is neither its owner nor in its group, change the group first, and run chmod only once that worked.',
+        'world_writable' => 'every user of the server can write it. Run chmod o-rwx on it. Where PHP-FPM reads it and is neither its owner nor in its group, change the group first, and run chmod only once that worked.',
         'web_root' => 'it lies in the web root, where the web server may serve it',
     ],
 

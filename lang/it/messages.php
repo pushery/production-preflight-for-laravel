@@ -122,6 +122,10 @@ return [
         'warn' => 'Il mailer predefinito invia a questa stessa macchina. Un relay lì deve inoltrare le email.',
         'unconfigured' => 'il mailer non è configurato, quindi l’invio genera un errore',
         'url' => 'l’URL del mailer non indica nessun trasporto che Laravel sappia leggere, quindi l’invio genera un errore',
+        'transport' => 'il mailer non indica nessun trasporto, quindi l’invio genera un errore',
+        'unknown' => 'Laravel non conosce nessun trasporto con il nome indicato dal mailer o dallo schema del suo URL, quindi l’invio genera un errore',
+        'empty' => 'il mailer non elenca nessun mailer a cui passare i messaggi, quindi l’invio genera un errore',
+        'loop' => 'il mailer passa i messaggi a sé stesso, direttamente o tramite un altro mailer, quindi Laravel non può costruirlo e l’invio fallisce',
         'log' => 'il trasporto log scrive ogni messaggio nel log e non ne invia nessuno',
         'array' => 'il trasporto array tiene ogni messaggio in memoria e non ne invia nessuno',
         'catcher' => 'l’host SMTP è un catturatore di email, dove i messaggi si fermano e nessuna casella li riceve',
@@ -268,10 +272,10 @@ return [
 
     'env-exposure' => [
         'label' => 'Segreti nel file system',
-        'pass' => '.env non è aperto a tutti gli utenti del server, e la root web non contiene né .env né .git.',
+        'pass' => 'Né .env, né la configurazione in cache, né auth.json sono aperti a tutti gli utenti del server, e la root web non contiene né .env né .git.',
         'fail' => 'File che consegnano segreti: :count.',
-        'world_readable' => 'qualsiasi utente del server può leggerlo',
-        'world_writable' => 'qualsiasi utente del server può scriverlo',
+        'world_readable' => 'qualsiasi utente del server può leggerlo. Esegui chmod o-rwx su di esso. Se PHP-FPM lo legge e non ne è il proprietario né fa parte del suo gruppo, cambia prima il gruppo ed esegui chmod solo se il cambio è riuscito.',
+        'world_writable' => 'qualsiasi utente del server può scriverlo. Esegui chmod o-rwx su di esso. Se PHP-FPM lo legge e non ne è il proprietario né fa parte del suo gruppo, cambia prima il gruppo ed esegui chmod solo se il cambio è riuscito.',
         'web_root' => 'si trova nella root web, dove il server web può servirlo',
     ],
 

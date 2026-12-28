@@ -95,6 +95,7 @@ cd $FORGE_SITE_PATH
 git pull origin $FORGE_SITE_BRANCH
 $FORGE_COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 $FORGE_PHP artisan config:cache
+chmod o-rwx bootstrap/cache/config.php
 $FORGE_PHP artisan preflight --deploy
 $FORGE_PHP artisan migrate --force
 $FORGE_PHP artisan queue:restart
@@ -115,6 +116,7 @@ Acknowledging a choice:
 - Running it after `php artisan reload` or `queue:restart`: both write the restart signal, the deploy is then recorded after it, and the `queue-restart` check reports workers on old code. Run it before either.
 - Clearing the cache with `cache:clear` or `optimize:clear` after `php artisan reload` or `queue:restart`: it empties the restart signal with the cache, and the `queue-restart` check can no longer tell whether the workers restarted. Clear it before either.
 - Running it before `config:cache` on a server with a cached configuration: the checks judge the configuration of the previous deploy. Cache first.
+- Closing the `.env` alone: `config:cache` writes the same values into `bootstrap/cache/config.php`, readable for every user of the server under the usual umask, and `env-exposure` fails. Run `chmod o-rwx bootstrap/cache/config.php` behind it. Where PHP-FPM runs as another user than the deploy, first `chgrp` the file to a group of that user, or no request can read it. A deploy user other than root has to belong to that group as well. Under `set -e`, put `chgrp` and `chmod` each on a line of their own, so that a failed `chgrp` stops the script before the `chmod`.
 - Passing `--show-values` to a command a deploy tool or a scheduler runs: its output is kept, and `preflight --deploy` refuses the option for that reason. Use it on the server's terminal only.
 - Treating exit code 2 as success: it means a check could not look. Make it look, or acknowledge it with the reason.
 - Silencing a check by removing it from the laravel-health registration instead of acknowledging it: the reason then stands nowhere, and the deploy command still runs it.
